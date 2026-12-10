@@ -11,12 +11,104 @@ export async function createDatabase(moduleFolder) {
     default: [100, 0, 0],
     ranged: [200, 200, 200],
     ranged_01: [200, 0, 200],
-    ranged_02: [200, 100, 200],    
+    ranged_02: [200, 100, 200],
     line: [200, 200, 200],
     cone: [200, 0, 100],
-    ray: [200, 0, 100],
+    ray_01: [200, 0, 100],
+    ray_02: [200, 0, 200],
     rope_attack: [200, 1000, 200],
     };
+    //--------------------
+    //AIR
+    //--------------------
+    database.air = {
+        '01': {
+            white: `${path}/Air/01/Air_01_White.webm`,
+        },
+        circle: {
+            '01': {
+                one_shot: {
+                    white: {
+                        'radius_10ft': `${path}/Air/Circle/01/OneShot/Air_Circle_01_OneShot_White_10ft.webm`,
+                        'radius_20ft': `${path}/Air/Circle/01/OneShot/Air_Circle_01_OneShot_White_20ft.webm`,
+                        'radius_30ft': `${path}/Air/Circle/01/OneShot/Air_Circle_01_OneShot_White_30ft.webm`
+                    },
+                },
+                loop: {
+                    _markers: {
+                        loop: { start: 500, end: 1500 }
+                    }, 
+                    white: {
+                        'radius_10ft': `${path}/Air/Circle/01/Loop/Air_Circle_01_Loop_White_10ft.webm`,
+                        'radius_20ft': `${path}/Air/Circle/01/Loop/Air_Circle_01_Loop_White_20ft.webm`,
+                        'radius_30ft': `${path}/Air/Circle/01/Loop/Air_Circle_01_Loop_White_30ft.webm`
+                    },
+                },
+            },
+        },
+        ranged: {
+            '01': {
+                _template: 'ranged',
+                white: {
+                    '05ft': `${path}/Air/Ranged/01/Air_Ranged_01_White_05ft.webm`,
+                    '15ft': `${path}/Air/Ranged/01/Air_Ranged_01_White_15ft.webm`,
+                    '30ft': `${path}/Air/Ranged/01/Air_Ranged_01_White_30ft.webm`,
+                    '60ft': `${path}/Air/Ranged/01/Air_Ranged_01_White_60ft.webm`,
+                    '90ft': `${path}/Air/Ranged/01/Air_Ranged_01_White_90ft.webm`,
+                },
+            },
+        },
+        ray: {
+            '01': {
+                _template: 'ray_02',
+                one_shot: {
+                    white: {
+                        '05ft': `${path}/Air/Ray/01/OneShot/Air_Ray_01_OneShot_White_05ft.webm`,
+                        '15ft': `${path}/Air/Ray/01/OneShot/Air_Ray_01_OneShot_White_15ft.webm`,
+                        '30ft': `${path}/Air/Ray/01/OneShot/Air_Ray_01_OneShot_White_30ft.webm`,
+                        '60ft': `${path}/Air/Ray/01/OneShot/Air_Ray_01_OneShot_White_60ft.webm`,
+                        '90ft': `${path}/Air/Ray/01/OneShot/Air_Ray_01_OneShot_White_90ft.webm`,
+                    },
+                },
+                loop: {
+                    _markers: {
+                        loop: { start: 500, end: 1500 }
+                    }, 
+                    white: {
+                        '05ft': `${path}/Air/Ray/01/Loop/Air_Ray_01_Loop_White_05ft.webm`,
+                        '15ft': `${path}/Air/Ray/01/Loop/Air_Ray_01_Loop_White_15ft.webm`,
+                        '30ft': `${path}/Air/Ray/01/Loop/Air_Ray_01_Loop_White_30ft.webm`,
+                        '60ft': `${path}/Air/Ray/01/Loop/Air_Ray_01_Loop_White_60ft.webm`,
+                        '90ft': `${path}/Air/Ray/01/Loop/Air_Ray_01_Loop_White_90ft.webm`,
+                    },
+                },
+            },
+            '02': {
+                _template: 'ray_02',
+                one_shot: {
+                    white: {
+                        '05ft': `${path}/Air/Ray/02/OneShot/Air_Ray_02_OneShot_White_05ft.webm`,
+                        '15ft': `${path}/Air/Ray/02/OneShot/Air_Ray_02_OneShot_White_15ft.webm`,
+                        '30ft': `${path}/Air/Ray/02/OneShot/Air_Ray_02_OneShot_White_30ft.webm`,
+                        '60ft': `${path}/Air/Ray/02/OneShot/Air_Ray_02_OneShot_White_60ft.webm`,
+                        '90ft': `${path}/Air/Ray/02/OneShot/Air_Ray_02_OneShot_White_90ft.webm`,
+                    },
+                },
+                loop: {
+                    _markers: {
+                        loop: { start: 500, end: 1500 }
+                    }, 
+                    white: {
+                        '05ft': `${path}/Air/Ray/02/Loop/Air_Ray_02_Loop_White_05ft.webm`,
+                        '15ft': `${path}/Air/Ray/02/Loop/Air_Ray_02_Loop_White_15ft.webm`,
+                        '30ft': `${path}/Air/Ray/02/Loop/Air_Ray_02_Loop_White_30ft.webm`,
+                        '60ft': `${path}/Air/Ray/02/Loop/Air_Ray_02_Loop_White_60ft.webm`,
+                        '90ft': `${path}/Air/Ray/02/Loop/Air_Ray_02_Loop_White_90ft.webm`,
+                    },
+                },
+            },
+        },
+    };      
     //--------------------
     //ATTACK
     //--------------------
@@ -326,7 +418,7 @@ export async function createDatabase(moduleFolder) {
                     },                    
                 },
                 ray: {
-                    _template: 'ray',
+                    _template: 'ray_01',
                     physical: {
                         blue: {
                             '05ft': `${path}/Attack/Ranged/Arrow/Ray/Physical/Attack_Ranged_Arrow_Ray_Physical_Blue_05ft.webm`,
@@ -487,6 +579,34 @@ export async function createDatabase(moduleFolder) {
     //CASTING
     //--------------------
     database.casting = {
+        air: {
+            '01': {
+                center: {
+                    one_shot: {
+                        white: `${path}/Casting/Air/01/Center/OneShot/Casting_Air_01_Center_OneShot_White.webm`,
+                    },
+                    loop: {
+                        _markers: {
+                            loop: { start: 750, end: 1250 },
+                            forcedEnd: 1250,    
+                        },
+                        white: `${path}/Casting/Air/01/Center/Loop/Casting_Air_01_Center_Loop_White.webm`,
+                    },
+                },
+                side: {
+                    one_shot: {
+                        white: `${path}/Casting/Air/01/Side/OneShot/Casting_Air_01_Side_OneShot_White.webm`,
+                    },
+                    loop: {
+                        _markers: {
+                            loop: { start: 750, end: 1250 },
+                            forcedEnd: 1250,    
+                        },
+                        white: `${path}/Casting/Air/01/Side/Loop/Casting_Air_01_Side_Loop_White.webm`,
+                    },
+                },
+            },
+        },
         arcane: {
             '01': {
                 center: {
@@ -1639,6 +1759,14 @@ export async function createDatabase(moduleFolder) {
     //SYMBOL   
     //--------------------
     database.symbol = {
+        air: {
+            '01': {
+                _markers: {
+                    loop: { start: 750, end: 1500 }
+                },
+                white: `${path}/Symbol/Air/01/Symbol_Air_01_White.webm`,
+            },
+        },
         animal: {
             bear: {
                 red: `${path}/Symbol/Animal/Bear/Animal_Symbol_Bear_Red.webm`,
